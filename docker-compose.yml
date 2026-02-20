@@ -1,0 +1,26 @@
+services:
+  honeypot:
+    build: ./honeypot
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./honeypot.db:/app/honeypot.db
+    environment:
+      HONEYPOT_PORT: "2222"
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./honeypot.db:/app/../honeypot.db
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
